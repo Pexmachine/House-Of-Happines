@@ -1,0 +1,11 @@
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/assets/video/*.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/assets/video/*.m4s
+  Content-Type: video/iso.segment
+
+/assets/video/*.mp4
+  Content-Type: video/mp4
