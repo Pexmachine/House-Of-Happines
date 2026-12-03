@@ -165,16 +165,6 @@ summary:focus-visible {
   padding-block: 1rem;
 }
 
-.eyebrow {
-  margin: 0 0 .85rem;
-  color: var(--grass);
-  font-size: .78rem;
-  font-weight: 900;
-  letter-spacing: .17em;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
 .display {
   margin: 0;
   font-family: var(--display);
@@ -197,23 +187,12 @@ summary:focus-visible {
   color: var(--grass);
 }
 
-.hero-intro {
-  max-width: 32rem;
-  margin: 1.6rem 0 0;
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  line-height: 1.7;
-}
-
 .slogan {
-  margin: .95rem 0 0;
-  color: var(--blue);
-  font-size: .98rem;
-  font-weight: 800;
+  max-width: 30rem;
+  margin: 1.2rem 0 0;
+  font-size: clamp(1.05rem, 1rem + .45vw, 1.35rem);
+  font-weight: 700;
   line-height: 1.55;
-}
-
-.slogan > span {
-  color: #c75278;
 }
 
 .button {
@@ -247,7 +226,8 @@ summary:focus-visible {
   margin-top: 1.6rem;
 }
 
-.film-card {
+.film-card,
+.film-figure {
   min-width: 0;
   margin: 0;
 }
@@ -272,7 +252,8 @@ summary:focus-visible {
   object-fit: cover;
 }
 
-.film-player[hidden] {
+.film-player[hidden],
+.film-start[hidden] {
   display: none;
 }
 
@@ -296,8 +277,13 @@ summary:focus-visible {
 }
 
 .film-start:hover .play-icon {
-  scale: 1.09;
   background: var(--grass);
+}
+
+.film-start:focus-visible,
+.film-player:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
 }
 
 .play-icon {
@@ -331,28 +317,15 @@ summary:focus-visible {
 }
 
 .film-caption {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .3rem .9rem;
   margin: .8rem .1rem 0;
-  color: var(--blue);
-  font-size: .75rem;
-  font-weight: 900;
-  letter-spacing: .085em;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.film-caption span + span {
   color: var(--ink);
+  font-size: .86rem;
   font-weight: 700;
-  letter-spacing: .025em;
-  text-transform: none;
+  line-height: 1.45;
 }
 
 .film-transcript {
-  margin: .85rem .1rem 0;
+  margin: .3rem .1rem 0;
   font-size: .94rem;
   line-height: 1.65;
 }
@@ -371,30 +344,6 @@ summary:focus-visible {
   margin: .55rem 0 0;
 }
 
-.ticker {
-  overflow: hidden;
-  padding-block: .9rem;
-  color: var(--blue);
-  background: var(--mint);
-  font-family: var(--display);
-  font-size: clamp(1.1rem, 2.1vw, 1.75rem);
-  letter-spacing: .065em;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  gap: 1.5rem;
-  padding-left: 1.25rem;
-}
-
-.ticker i {
-  color: #ba5373;
-  font-size: 1.1em;
-  font-style: normal;
-}
-
 .section-space {
   padding-block: clamp(4rem, 8vw, 7.2rem);
 }
@@ -402,10 +351,10 @@ summary:focus-visible {
 .about {
   position: relative;
   overflow: hidden;
+  border-top: 1px solid rgb(0 90 164 / 14%);
   background: var(--paper);
 }
 
-.about > .page-wrap > .eyebrow,
 .about > .page-wrap > .section-title {
   text-align: center;
 }
@@ -471,17 +420,6 @@ summary:focus-visible {
   line-height: 1.6;
 }
 
-.card-spark {
-  position: absolute;
-  inset: .7rem .8rem auto auto;
-  color: #bd4d70;
-  font-size: 1.2rem;
-}
-
-.bio-card-blue .card-spark {
-  color: var(--sunshine);
-}
-
 .portrait-frame {
   position: relative;
   display: flex;
@@ -525,33 +463,6 @@ summary:focus-visible {
   text-align: center;
 }
 
-.portrait-sticker {
-  position: absolute;
-  z-index: 2;
-  inset: 15% auto auto 0;
-  padding: .85rem .95rem;
-  border-radius: 50%;
-  color: var(--blue);
-  background: var(--sunshine);
-  font-family: var(--display);
-  font-size: 1rem;
-  letter-spacing: .035em;
-  line-height: 1;
-  text-align: center;
-  text-transform: uppercase;
-  rotate: -11deg;
-}
-
-.about-footnote {
-  max-width: 36rem;
-  margin: 2rem auto 0;
-  color: var(--grass);
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1.65;
-  text-align: center;
-}
-
 .what-we-do {
   background: #eff8f3;
 }
@@ -570,35 +481,94 @@ summary:focus-visible {
 }
 
 .pillar-house {
-  max-width: 73rem;
-  margin: clamp(2.5rem, 5.5vw, 4.6rem) auto 0;
-  color: var(--blue);
-  text-align: center;
+  max-width: 54rem;
+  margin: clamp(2.4rem, 5vw, 4rem) auto 0;
 }
 
-.roof-mark {
+.house-roof {
+  position: relative;
+  height: clamp(5.2rem, 21vw, 12.5rem);
+}
+
+.house-roof::before,
+.house-roof::after,
+.pillar-house::after {
   display: block;
-  width: min(100%, 48rem);
-  height: auto;
-  margin: 0 auto -1rem;
+  content: "";
+}
+
+.house-roof::before {
+  position: absolute;
+  inset: 7% 16% auto auto;
+  width: 9%;
+  height: 65%;
+  border-top: .35rem solid var(--blue-dark);
+  border-radius: .2rem .2rem 0 0;
+  background: var(--blue);
+}
+
+.house-roof::after {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.house-window {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 13% 50%;
+  width: clamp(2rem, 6vw, 3.8rem);
+  aspect-ratio: 1;
+  border: .2rem solid var(--blue-dark);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--blue-dark), var(--blue-dark)) center / .16rem 100%,
+    linear-gradient(var(--blue-dark), var(--blue-dark)) center / 100% .16rem,
+    var(--sunshine);
+  background-repeat: no-repeat;
+  translate: -50% 0;
+}
+
+.pillar-house::after {
+  height: clamp(.55rem, 1.6vw, .95rem);
+  margin-inline: 1%;
+  border-radius: .25rem;
+  background: var(--blue-dark);
 }
 
 .pillar-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.45vw, 1.05rem);
+  margin-inline: 5%;
+  padding: clamp(.75rem, 2.8vw, 1.55rem);
+  border: clamp(2px, .4vw, 5px) solid var(--blue-dark);
+  border-block-end: 0;
+  background: var(--mint);
 }
 
 .pillar-card {
   display: flex;
-  min-height: 15.5rem;
+  min-width: 0;
+  min-height: 10.5rem;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(1.05rem, 1.7vw, 1.55rem);
+  padding: clamp(.95rem, 2.4vw, 1.55rem);
   border-radius: .65rem;
   color: var(--ink);
   text-align: left;
   transition: transform .24s var(--curve), box-shadow .24s ease;
+}
+
+@media (max-width: 576px) {
+  .pillar-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillar-card {
+    min-height: 0;
+  }
 }
 
 .pillar-card-a {
@@ -619,19 +589,10 @@ summary:focus-visible {
   background: var(--grass);
 }
 
-.pillar-tag {
-  align-self: end;
-  margin-block-end: .3rem;
-  font-size: .8rem;
-  font-weight: 900;
-  letter-spacing: .1em;
-  opacity: .8;
-}
-
 .pillar-card h3 {
-  margin: auto 0 .7rem;
+  margin: 0 0 .55rem;
   font-size: clamp(1.3rem, 2vw, 1.72rem);
-  line-height: 1.07;
+  line-height: 1.17;
 }
 
 .pillar-card p {
@@ -648,41 +609,21 @@ summary:focus-visible {
   line-height: 1.5;
 }
 
-.house-note {
-  margin: .85rem 0 0;
-  color: var(--grass);
-  font-family: var(--display);
-  font-size: 1.04rem;
-  letter-spacing: .07em;
-  text-align: right;
-  text-transform: uppercase;
-}
-
 .for-everyone {
   display: grid;
   grid-template-columns: minmax(13rem, .76fr) minmax(0, 1.4fr);
-  align-items: end;
+  align-items: center;
   gap: 1rem 2rem;
   margin-top: clamp(4rem, 8vw, 6.7rem);
 }
 
-.for-everyone > .eyebrow {
-  grid-column: 1;
-  align-self: end;
-  margin: 0 0 .6rem;
-}
-
 .audience-heading {
-  grid-column: 1;
-  grid-row: 2;
   color: var(--blue);
   font-size: clamp(2.8rem, 5.5vw, 4.9rem);
 }
 
 .audience-grid {
   display: grid;
-  grid-column: 2;
-  grid-row: 1 / span 2;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .85rem;
 }
@@ -695,13 +636,8 @@ summary:focus-visible {
   background: white;
 }
 
-.audience-number {
-  color: #bf5677;
-  font-size: 1.35rem;
-}
-
 .audience-card h4 {
-  margin: .55rem 0 .5rem;
+  margin: 0 0 .5rem;
   color: var(--blue);
   font-size: 1.12rem;
   line-height: 1.25;
@@ -717,23 +653,9 @@ summary:focus-visible {
   background: var(--paper);
 }
 
-.work-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
+.work-title {
   margin-bottom: clamp(2.4rem, 5vw, 4.4rem);
-}
-
-.work-header .section-title {
   font-size: clamp(3.5rem, 9vw, 7rem);
-}
-
-.work-header-note {
-  max-width: 25rem;
-  margin: 0 0 .35rem;
-  font-size: 1.04rem;
-  line-height: 1.7;
 }
 
 .project-feature {
@@ -871,54 +793,12 @@ summary:focus-visible {
   rotate: 2deg;
 }
 
-.collage-note {
-  position: absolute;
-  z-index: 2;
-  inset: 3% 3% auto auto;
-  display: grid;
-  width: 5.2rem;
-  height: 5.2rem;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--blue);
-  background: var(--sunshine);
-  font-family: var(--display);
-  font-size: .94rem;
-  letter-spacing: .035em;
-  line-height: 1.08;
-  text-align: center;
-  text-transform: uppercase;
-  rotate: 9deg;
-}
-
-.project-feature-dreamnb .collage-note {
-  color: white;
-  background: #bf5577;
-  rotate: -9deg;
-}
-
-.work-divider {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-block: 2.2rem;
-  color: var(--grass);
-  font-family: var(--display);
-  font-size: clamp(.82rem, 1.5vw, 1.1rem);
-  letter-spacing: .1em;
-}
-
-.work-divider > span + span {
-  color: #bf5577;
-  font-size: 1.4rem;
-}
-
 .project-small-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 1rem;
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
 }
 
 .project-small {
@@ -959,13 +839,6 @@ summary:focus-visible {
   line-height: 1.72;
 }
 
-.text-link-quiet {
-  min-height: 2.2rem;
-  color: var(--grass);
-  font-size: .86rem;
-  text-decoration: none;
-}
-
 .contact {
   position: relative;
   overflow: hidden;
@@ -977,10 +850,6 @@ summary:focus-visible {
   position: relative;
   max-width: 62rem;
   text-align: center;
-}
-
-.contact .eyebrow {
-  color: var(--grass);
 }
 
 .contact-title {
@@ -1018,48 +887,50 @@ summary:focus-visible {
 .contact-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 3.5rem auto 0;
-  padding-block: 1.45rem;
-  border-block: 1px solid rgb(0 90 164 / 28%);
+  gap: clamp(.65rem, 1.5vw, 1rem);
+  margin: clamp(1.8rem, 4vw, 3rem) auto 0;
 }
 
-.contact-links > a {
+.contact-pill {
   display: flex;
-  min-height: 3.4rem;
+  min-height: 4.5rem;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: .35rem;
-  font-size: .92rem;
+  gap: .3rem;
+  padding: .75rem .85rem;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  color: var(--blue-dark);
+  background: var(--paper);
+  font-size: .95rem;
   font-weight: 900;
+  line-height: 1.4;
   overflow-wrap: anywhere;
-  text-underline-offset: .2em;
+  text-align: center;
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
 }
 
-.contact-links > a span {
+.contact-pill span {
   color: var(--grass);
-  font-size: .75rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  font-size: .8rem;
 }
 
-.contact-flower {
-  position: absolute;
-  color: #bf5577;
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  pointer-events: none;
+.contact-pill:hover,
+.contact-pill:focus-visible {
+  border-color: var(--blue-dark);
+  color: white;
+  background: var(--blue-dark);
 }
 
-.contact-flower-one {
-  inset: 4% auto auto 3%;
-  rotate: -15deg;
+.contact-pill:hover span,
+.contact-pill:focus-visible span {
+  color: var(--mint);
 }
 
-.contact-flower-two {
-  inset: 35% 1% auto auto;
-  color: var(--blue);
-  rotate: 13deg;
+.contact-pill:focus-visible {
+  outline-color: var(--blue-dark);
 }
 
 .footer-credit {
@@ -1078,15 +949,15 @@ summary:focus-visible {
   letter-spacing: .08em;
 }
 
-.footer-credit > span > span {
-  color: #bd456a;
-}
-
 .footer-credit > a {
   text-underline-offset: .18em;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .film-start:hover .play-icon {
+    scale: 1.09;
+  }
+
   .bio-card,
   .audience-card {
     transition: transform .22s var(--curve), box-shadow .22s ease;
@@ -1121,17 +992,13 @@ summary:focus-visible {
     scroll-behavior: smooth;
   }
 
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes come-into-view {
-      from { opacity: 0; transform: translateY(1.2rem); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  @keyframes come-into-view {
+    from { opacity: .12; translate: 0 1.25rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
 
-    .reveal {
-      animation: come-into-view auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
+  .is-revealing:not(:focus-within) {
+    animation: come-into-view .75s ease-out var(--reveal-delay, 0ms) backwards;
   }
 }
 
@@ -1179,16 +1046,6 @@ summary:focus-visible {
     padding: 1.1rem;
   }
 
-  .pillar-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .9rem;
-  }
-
-  .pillar-card {
-    min-height: 14rem;
-    padding: 1.3rem;
-  }
-
   .project-collage {
     min-height: 19rem;
     padding: 1rem;
@@ -1217,11 +1074,6 @@ summary:focus-visible {
   .hero-title {
     max-width: none;
     font-size: clamp(4.1rem, 13.8vw, 6.8rem);
-  }
-
-  .hero-intro {
-    max-width: 36rem;
-    margin-top: 1.15rem;
   }
 
   .hero-button {
@@ -1271,63 +1123,14 @@ summary:focus-visible {
     line-height: 1.52;
   }
 
-  .portrait-sticker {
-    inset-inline-start: -1rem;
-  }
-
-  .about-footnote {
-    margin-top: 1.5rem;
-  }
-
   .section-heading .section-title {
     font-size: clamp(3.2rem, 10.5vw, 5rem);
-  }
-
-  .roof-mark {
-    width: 110%;
-    max-width: none;
-    margin-inline-start: -5%;
-    margin-bottom: -.3rem;
-  }
-
-  .pillar-grid {
-    gap: .65rem;
-  }
-
-  .pillar-card {
-    min-height: 15rem;
-    padding: .95rem;
-  }
-
-  .pillar-card h3 {
-    font-size: 1.27rem;
-  }
-
-  .pillar-card p {
-    font-size: .89rem;
-    line-height: 1.48;
-  }
-
-  .pillar-detail {
-    padding-top: .8rem;
-    font-size: .73rem;
-  }
-
-  .house-note {
-    font-size: .9rem;
   }
 
   .for-everyone {
     grid-template-columns: 1fr;
     gap: .6rem;
     margin-top: 3.5rem;
-  }
-
-  .for-everyone > .eyebrow,
-  .audience-heading,
-  .audience-grid {
-    grid-column: 1;
-    grid-row: auto;
   }
 
   .audience-heading {
@@ -1347,15 +1150,6 @@ summary:focus-visible {
 
   .audience-card p {
     font-size: .95rem;
-  }
-
-  .work-header {
-    display: block;
-  }
-
-  .work-header-note {
-    max-width: 32rem;
-    margin-top: 1rem;
   }
 
   .project-feature,
@@ -1403,12 +1197,6 @@ summary:focus-visible {
     min-width: 0;
   }
 
-  .collage-note {
-    width: 4.5rem;
-    height: 4.5rem;
-    font-size: .82rem;
-  }
-
   .project-small-grid {
     grid-template-columns: 1fr;
     gap: .9rem;
@@ -1444,20 +1232,7 @@ summary:focus-visible {
 
   .contact-links {
     grid-template-columns: 1fr;
-    gap: .8rem;
-    margin-top: 2.4rem;
-  }
-
-  .contact-links > a {
-    min-height: 3rem;
-  }
-
-  .contact-flower-one {
-    inset-inline-start: -1.15rem;
-  }
-
-  .contact-flower-two {
-    inset-inline-end: -1.2rem;
+    max-width: 30rem;
   }
 
   .footer-credit {
@@ -1514,28 +1289,8 @@ summary:focus-visible {
     font-size: .86rem;
   }
 
-  .pillar-card {
-    min-height: 16.5rem;
-    padding: .8rem;
-  }
-
-  .pillar-card h3 {
-    font-size: 1.12rem;
-  }
-
-  .pillar-card p {
-    font-size: .85rem;
-  }
-
   .project-collage {
     min-height: 14rem;
-  }
-
-  .collage-note {
-    top: -1%;
-    width: 3.8rem;
-    height: 3.8rem;
-    font-size: .74rem;
   }
 
   .project-small {
@@ -1551,6 +1306,7 @@ summary:focus-visible {
   .skip-link:focus,
   .button,
   .header-cta,
+  .contact-pill,
   .film-status:not(:empty) {
     border: 2px solid ButtonText;
   }

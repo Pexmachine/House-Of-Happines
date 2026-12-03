@@ -26,9 +26,11 @@ function showFilmRetry(message) {
 }
 
 async function startFilm() {
+  const shouldMoveFocus = document.activeElement === filmButton;
   filmButton.hidden = true;
   film.hidden = false;
   film.controls = true;
+  if (shouldMoveFocus) film.focus({ preventScroll: true });
   filmStatus.textContent = "Getting the film ready…";
 
   try {
@@ -80,3 +82,44 @@ async function startFilm() {
 }
 
 filmButton.addEventListener("click", startFilm);
+
+function enableScrollReveals() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const observer = new IntersectionObserver((entries) => {
+    const arriving = entries.filter((entry) => entry.isIntersecting);
+
+    arriving.forEach(({ target }, index) => {
+      observer.unobserve(target);
+      if (!motion.matches || target.matches(":focus-within")) return;
+
+      target.style.setProperty("--reveal-delay", `${Math.min(index * 80, 160)}ms`);
+      target.classList.add("is-revealing");
+    });
+  }, { rootMargin: "0px 0px 8px 0px" });
+
+  document.querySelectorAll(".reveal").forEach((element) => {
+    if (element.getBoundingClientRect().top >= window.innerHeight) {
+      observer.observe(element);
+    }
+  });
+
+  function clearReveal(event) {
+    if (event.animationName === "come-into-view") {
+      event.target.classList.remove("is-revealing");
+    }
+  }
+
+  document.addEventListener("animationend", clearReveal);
+  document.addEventListener("animationcancel", clearReveal);
+  document.addEventListener("focusin", (event) => {
+    const item = event.target.closest(".reveal");
+    if (!item) return;
+
+    observer.unobserve(item);
+    item.classList.remove("is-revealing");
+  });
+}
+
+enableScrollReveals();
