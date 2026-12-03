@@ -1,8 +1,15 @@
 const filmButton = document.querySelector(".film-start");
 const film = document.querySelector(".film-player");
-const filmPoster = document.querySelector(".film-poster");
+const filmFrame = document.querySelector(".film-frame");
 const filmStatus = document.querySelector(".film-status");
+const reducedFilmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let playerModule;
+let filmStarted = false;
+let filmSourceReady = false;
+let automaticFilm = false;
+let autoplayAttempted = false;
+let resumeFilmInView = false;
+let filmVisibleRatio = 0;
 
 function loadHlsPlayer() {
   if (window.Hls) return Promise.resolve(window.Hls);
@@ -12,7 +19,11 @@ function loadHlsPlayer() {
     const script = document.createElement("script");
     script.src = "assets/js/hls.min.js";
     script.onload = () => resolve(window.Hls);
-    script.onerror = () => reject(new Error("The film player could not load."));
+    script.onerror = () => {
+      script.remove();
+      playerModule = undefined;
+      reject(new Error("The film player could not load."));
+    };
     document.head.append(script);
   });
 
@@ -20,32 +31,50 @@ function loadHlsPlayer() {
 }
 
 function showFilmRetry(message) {
+  const restoreFocus = document.activeElement === film;
+  filmStarted = false;
+  filmSourceReady = false;
+  resumeFilmInView = false;
   filmStatus.textContent = message;
   film.hidden = true;
   filmButton.hidden = false;
+  if (restoreFocus) filmButton.focus({ preventScroll: true });
 }
 
-async function startFilm() {
+function playFilmWhenReady() {
+  if (!filmSourceReady) return;
+  if (automaticFilm && (!resumeFilmInView || filmVisibleRatio < .5 || reducedFilmMotion.matches)) return;
+
+  resumeFilmInView = false;
+  film.play().catch((error) => {
+    if (error.name !== "AbortError" && !film.hidden) {
+      filmStatus.textContent = "Press play to start the film.";
+    }
+  });
+}
+
+async function startFilm(automatic = false) {
+  if (filmStarted) return;
+
+  filmStarted = true;
+  autoplayAttempted = true;
+  automaticFilm = automatic;
+  resumeFilmInView = automatic;
   const shouldMoveFocus = document.activeElement === filmButton;
+  film.muted = automatic;
   filmButton.hidden = true;
   film.hidden = false;
-  film.controls = true;
   if (shouldMoveFocus) film.focus({ preventScroll: true });
   filmStatus.textContent = "Getting the film ready…";
 
   try {
     if (film.canPlayType("application/vnd.apple.mpegurl")) {
-      film.src = "assets/video/film.m3u8";
-      film.addEventListener("loadedmetadata", () => {
-        filmStatus.textContent = "";
-        film.play().catch(() => {
-          filmStatus.textContent = "Press play to start the film.";
-        });
-      }, { once: true });
       film.addEventListener("error", () => {
         showFilmRetry("The film could not load. Check your connection and try again.");
       }, { once: true });
-      film.load();
+      film.src = "assets/video/film.m3u8";
+      filmSourceReady = true;
+      playFilmWhenReady();
       return;
     }
 
@@ -59,9 +88,8 @@ async function startFilm() {
       });
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         filmStatus.textContent = "";
-        film.play().catch(() => {
-          filmStatus.textContent = "Press play to start the film.";
-        });
+        filmSourceReady = true;
+        playFilmWhenReady();
       });
       hls.on(Hls.Events.ERROR, (_event, data) => {
         if (data.fatal) {
@@ -74,14 +102,56 @@ async function startFilm() {
     }
 
     showFilmRetry("Your browser cannot play this film format.");
-    filmPoster.hidden = false;
   } catch {
     showFilmRetry("The film could not load. Try again when you’re back online.");
-    filmPoster.hidden = false;
   }
 }
 
-filmButton.addEventListener("click", startFilm);
+filmButton.addEventListener("click", () => startFilm());
+film.addEventListener("playing", () => { filmStatus.textContent = ""; });
+
+function pauseAutomaticFilm() {
+  if (!automaticFilm || film.paused) return;
+
+  // Only resume a film that was playing when the page paused it.
+  resumeFilmInView = true;
+  film.pause();
+}
+
+function enableFilmAutoplay() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const initialSection = document.getElementById(window.location.hash.slice(1));
+  // A direct section link can scroll past the hero during the initial page load.
+  let waitingForSection = initialSection && !initialSection.contains(filmFrame);
+
+  const observer = new IntersectionObserver(([entry]) => {
+    filmVisibleRatio = entry.intersectionRatio;
+    if (waitingForSection) {
+      if (filmVisibleRatio < .5) waitingForSection = false;
+      return;
+    }
+    if (reducedFilmMotion.matches) return;
+
+    if (filmVisibleRatio >= .5) {
+      if (!autoplayAttempted) startFilm(true);
+      else if (automaticFilm && resumeFilmInView) playFilmWhenReady();
+    } else if (!entry.isIntersecting) {
+      const separatePlayer = document.fullscreenElement === film
+        || document.pictureInPictureElement === film
+        || film.webkitDisplayingFullscreen
+        || film.webkitPresentationMode === "picture-in-picture";
+      if (!separatePlayer) pauseAutomaticFilm();
+    }
+  }, { threshold: [0, .5] });
+  observer.observe(filmFrame);
+
+  reducedFilmMotion.addEventListener?.("change", (event) => {
+    if (event.matches) pauseAutomaticFilm();
+  });
+}
+
+enableFilmAutoplay();
 
 function enableSectionMenu() {
   const menu = document.querySelector("#site-menu");

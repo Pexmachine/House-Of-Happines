@@ -374,7 +374,8 @@ h2[tabindex="-1"]:focus-visible {
 .film-status:not(:empty) {
   position: absolute;
   z-index: 2;
-  inset: auto .8rem .8rem;
+  inset: .8rem .8rem auto;
+  pointer-events: none;
   margin: 0;
   padding: .55rem .8rem;
   border-radius: .55rem;
