@@ -477,10 +477,9 @@ h2[tabindex="-1"]:focus-visible {
 
 .bio-card h3 {
   max-width: 18ch;
-  margin: 0 auto .55rem;
+  margin: 0 0 .55rem;
   font-size: 1.14rem;
   line-height: 1.25;
-  text-align: center;
 }
 
 .bio-card p {
@@ -629,11 +628,9 @@ h2[tabindex="-1"]:focus-visible {
 }
 
 .pillar-card h3 {
-  align-self: stretch;
   margin: 0 0 .55rem;
   font-size: clamp(1.3rem, 2vw, 1.72rem);
   line-height: 1.17;
-  text-align: center;
 }
 
 .pillar-card p {
@@ -670,7 +667,6 @@ h2[tabindex="-1"]:focus-visible {
 }
 
 .audience-card {
-  position: relative;
   min-height: 12rem;
   padding: 1.1rem;
   border: 1px solid rgb(0 90 164 / 14%);
@@ -683,19 +679,6 @@ h2[tabindex="-1"]:focus-visible {
   color: var(--blue);
   font-size: 1.12rem;
   line-height: 1.25;
-  text-align: center;
-}
-
-.audience-flower {
-  position: absolute;
-  inset: .65rem .65rem auto auto;
-  color: var(--blue);
-  font-size: 1.05rem;
-  line-height: 1;
-}
-
-.audience-flower + h4 {
-  padding-inline: .8rem;
 }
 
 .audience-card p {
@@ -886,7 +869,6 @@ h2[tabindex="-1"]:focus-visible {
   margin-top: .8rem;
   color: var(--blue);
   font-size: clamp(2rem, 3.2vw, 3rem);
-  text-align: center;
 }
 
 .project-small p {
