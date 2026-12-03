@@ -536,6 +536,13 @@ h2[tabindex="-1"]:focus-visible {
   background: #eff8f3;
 }
 
+.services-intro {
+  --logo-lift: clamp(9rem, 18vw, 14rem);
+  --logo-drift: clamp(1.35rem, 3vw, 2rem);
+  --logo-entry: -1.5rem;
+  --logo-join: calc(var(--logo-entry) + var(--logo-lift) - var(--logo-drift));
+}
+
 .services-mark {
   display: grid;
   min-height: clamp(7.5rem, 20vw, 12rem);
@@ -1085,15 +1092,25 @@ h2[tabindex="-1"]:focus-visible {
     animation: come-into-view .75s ease-out var(--reveal-delay, 0ms) backwards;
   }
 
+  @keyframes services-logo-descends {
+    from {
+      translate: 0 calc(-1 * var(--logo-lift));
+      scale: .84;
+      opacity: 0;
+    }
+
+    28% { scale: 1; opacity: 1; }
+    to { translate: 0 0; scale: 1; opacity: 1; }
+  }
+
   @keyframes services-logo-opens {
-    0% { scale: .84; opacity: 1; }
-    32% { scale: 1; opacity: 1; }
-    100% { scale: 1.27; opacity: 0; }
+    from { scale: 1; opacity: 1; }
+    to { scale: 1.27; opacity: 0; }
   }
 
   @keyframes services-roof-opens {
-    0%, 26% { scale: .2; opacity: 0; }
-    100% { scale: 1; opacity: 1; }
+    from { scale: .2; opacity: 0; }
+    to { scale: 1; opacity: 1; }
   }
 
   @keyframes services-copy-appears {
@@ -1108,26 +1125,32 @@ h2[tabindex="-1"]:focus-visible {
 
     .services-logo {
       display: block;
-      animation: services-logo-opens auto linear both;
+      animation:
+        services-logo-descends auto linear both,
+        services-logo-opens auto linear forwards;
       animation-timeline: --services-opening;
-      animation-range: entry 0% cover 42%;
+      /* The logo travels farther than the page scrolls before the crossfade. */
+      animation-range:
+        cover var(--logo-entry) cover var(--logo-join),
+        cover var(--logo-join) cover 42%;
     }
 
     .house-roof {
       animation: services-roof-opens auto ease-out both;
       animation-timeline: --services-opening;
-      animation-range: entry 0% cover 42%;
+      animation-range: cover var(--logo-join) cover 42%;
     }
 
     .services-intro .section-heading {
       animation: services-copy-appears auto ease-out both;
       animation-timeline: --services-opening;
-      animation-range: entry 30% cover 48%;
+      animation-range: cover var(--logo-join) cover 48%;
     }
   }
 
   .services-intro[data-opening-fallback] .services-logo {
     display: block;
+    opacity: 0;
   }
 
   .services-intro[data-opening-fallback] .house-roof {
@@ -1135,11 +1158,13 @@ h2[tabindex="-1"]:focus-visible {
   }
 
   .services-intro[data-opening-fallback="opened"] .services-logo {
-    animation: services-logo-opens 1.15s ease both;
+    animation:
+      services-logo-descends .55s linear both,
+      services-logo-opens .7s ease .55s forwards;
   }
 
   .services-intro[data-opening-fallback="opened"] .house-roof {
-    animation: services-roof-opens 1.15s ease both;
+    animation: services-roof-opens .7s ease .55s both;
   }
 }
 

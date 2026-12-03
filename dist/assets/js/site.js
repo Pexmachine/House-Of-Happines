@@ -208,11 +208,11 @@ function enableServicesOpeningFallback() {
   const intro = document.querySelector(".services-intro");
   const mark = intro.querySelector(".services-mark");
   const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .55) return;
+    if (entry.intersectionRatio < .2) return;
 
     intro.dataset.openingFallback = "opened";
     observer.disconnect();
-  }, { threshold: .55 });
+  }, { threshold: .2 });
 
   intro.dataset.openingFallback = "ready";
   observer.observe(mark);
