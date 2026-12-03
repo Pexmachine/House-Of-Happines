@@ -83,6 +83,74 @@ async function startFilm() {
 
 filmButton.addEventListener("click", startFilm);
 
+function enableSectionMenu() {
+  const menu = document.querySelector("#site-menu");
+  const toggle = document.querySelector(".menu-button");
+  const nativePopover = typeof menu.hidePopover === "function";
+
+  function setFallbackMenu(open) {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (nativePopover) {
+    toggle.setAttribute("aria-expanded", "false");
+    menu.addEventListener("toggle", (event) => {
+      toggle.setAttribute("aria-expanded", String(event.newState === "open"));
+    });
+  } else {
+    toggle.closest(".site-header").dataset.menuFallback = "";
+    setFallbackMenu(false);
+    toggle.addEventListener("click", () => setFallbackMenu(menu.hidden));
+
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+        setFallbackMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setFallbackMenu(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  menu.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    if (nativePopover) menu.hidePopover();
+    else setFallbackMenu(false);
+
+    const section = document.getElementById(link.hash.slice(1));
+    const heading = section?.querySelector("h2");
+    requestAnimationFrame(() => heading?.focus({ preventScroll: true }));
+  });
+}
+
+function enableServicesOpeningFallback() {
+  const timeline = "(animation-timeline: view()) and (animation-range: entry)";
+  if (CSS.supports(timeline) || !("IntersectionObserver" in window)) return;
+  if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+  const intro = document.querySelector(".services-intro");
+  const mark = intro.querySelector(".services-mark");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .55) return;
+
+    intro.dataset.openingFallback = "opened";
+    observer.disconnect();
+  }, { threshold: .55 });
+
+  intro.dataset.openingFallback = "ready";
+  observer.observe(mark);
+}
+
+enableSectionMenu();
+enableServicesOpeningFallback();
+
 function enableScrollReveals() {
   if (!("IntersectionObserver" in window)) return;
 
