@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+.tmp/
+tmp/
+
+# Dependencies and local environment
+node_modules/
+.env
+.env.*
+!.env.example
