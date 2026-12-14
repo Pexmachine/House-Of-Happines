@@ -8,8 +8,8 @@
     <meta name="robots" content="noindex, nofollow, noarchive">
     <title>House of Happiness | Creative projects by Ines Schockaert</title>
     <link rel="icon" href="assets/images/house-of-happiness-logo.jpg" type="image/jpeg">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <script defer src="assets/js/site.js"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261214-8">
+    <script defer src="assets/js/site.js?v=20261214-5"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -21,12 +21,25 @@
         </span>
       </a>
       <span class="brand-name">House of Happiness</span>
-      <button class="menu-button" type="button" aria-label="Section menu" aria-controls="site-menu" popovertarget="site-menu">
-        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
+      <div class="header-actions">
+        <a class="button booking-button booking-shortcut" href="https://calendar.app.google/X2fuXWGgLpQm3r7K9" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <g id="booking-calendar" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="3"/>
+              <path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/>
+            </g>
+          </svg>
+          Book a first call
+        </a>
+        <button class="menu-button" type="button" aria-label="Section menu" aria-controls="site-menu" popovertarget="site-menu">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
       <nav class="site-nav" id="site-menu" aria-label="Sections" popover="auto">
         <a href="#about">Meet Ines</a>
+        <a href="#mission">Our mission</a>
         <a href="#what-we-do">What we do</a>
+        <a href="#who-we-work-with">Who we work with</a>
         <a href="#work">Selected work</a>
         <a href="#contact">Let’s connect</a>
       </nav>
@@ -35,7 +48,7 @@
     <main id="main">
       <section class="hero page-wrap" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 class="display hero-title" id="hero-title">GOOD IDEAS.<br>HAPPY <span>PLACES.</span></h1>
+          <h1 class="display hero-title" id="hero-title">Endless <br>possibilities<br><span>under one roof</span></h1>
           <p class="slogan">Creating, capturing &amp; promoting moments of happiness</p>
           <a class="button button-blue hero-button" href="#work">See what we make</a>
         </div>
@@ -48,18 +61,90 @@
                 <span class="play-icon" aria-hidden="true">▶</span>
                 <span>Play film</span>
               </button>
-              <video class="film-player" controls muted playsinline preload="none" width="1280" height="960" poster="assets/video/film-poster.jpg" hidden>
-                <track kind="captions" src="assets/captions/film-en.vtt" srclang="en" label="English" default>
+              <video class="film-player" aria-label="House of Happiness introduction" controls muted playsinline preload="none" width="1280" height="960" poster="assets/video/film-poster.jpg" hidden>
+                <track kind="captions" src="assets/captions/film-en.vtt" srclang="en" label="English">
               </video>
+              <div class="film-controls">
+                <div class="film-tools" role="group" aria-label="Film settings and links">
+                  <button class="film-cc" type="button" aria-label="English captions" aria-pressed="false" title="English captions">CC</button>
+                  <details class="film-quality">
+                    <summary title="Video quality">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+                      </svg>
+                      <span class="sr-only">Video quality </span><span class="quality-value">Auto</span>
+                    </summary>
+                    <div class="quality-options" role="group" aria-label="Select video quality">
+                      <button type="button" data-quality="auto" aria-pressed="true">Auto</button>
+                      <button type="button" data-quality="960" aria-pressed="false">960p</button>
+                      <button type="button" data-quality="480" aria-pressed="false">480p</button>
+                    </div>
+                  </details>
+                  <a class="film-youtube" href="https://www.youtube.com/watch?v=FD3MK5ApZzo" target="_blank" rel="noopener noreferrer" aria-label="Watch the full film on YouTube">
+                    <svg aria-hidden="true" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5Z" fill="white"/></svg>
+                    YouTube
+                  </a>
+                </div>
+                <div class="film-transport" role="group" aria-label="Film playback">
+                  <input class="film-seek" type="range" min="0" max="0" value="0" step="0.1" aria-label="Seek" disabled>
+                  <button class="film-play" type="button" aria-label="Play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path class="play-shape" d="M6 3l15 9-15 9Z"/>
+                      <path class="pause-shape" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                    </svg>
+                  </button>
+                  <span class="film-time">0:00</span>
+                  <button class="film-sound" type="button" aria-label="Unmute">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 9h4l6-5v16l-6-5H2Z"/>
+                      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path class="muted-shape" d="M16 9l6 6m0-6-6 6"/>
+                        <path class="sound-shape" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+                      </g>
+                    </svg>
+                  </button>
+                  <input class="film-volume" type="range" min="0" max="1" value="0" step="0.05" aria-label="Volume">
+                  <select class="film-speed" aria-label="Playback speed" title="Playback speed">
+                    <option value="0.5">0.5×</option>
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                  </select>
+                  <button class="film-pip" type="button" aria-label="Picture in picture" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                      <path d="M11 11h8v6h-8z"/>
+                    </svg>
+                  </button>
+                  <button class="film-fullscreen" type="button" aria-label="Enter fullscreen" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path class="expand-shape" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+                      <path class="shrink-shape" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
               <p class="film-status" role="status" aria-live="polite"></p>
             </div>
-            <figcaption class="film-caption">Film by Jonas Hollevoet</figcaption>
+            <figcaption class="film-caption">
+              <span>Film by Jonas Hollevoet</span>
+            </figcaption>
           </figure>
           <details class="film-transcript">
             <summary>Film description</summary>
             <div class="transcript-copy">
-              <p><strong>Audio:</strong> Music plays throughout. There is no clear spoken dialogue.</p>
-              <p><strong>Visual description:</strong> A woman carries a mirrored disco ball through a dreamy sequence of night-time streets and bright indoor spaces, including a laundromat. The ball catches shifting light as the scenes move from dusk to an open, sunlit field.</p>
+              <p><strong>A reminder to trust the process, follow your own light and enjoy the journey.</strong></p>
+              <p>An introduction to House of Happiness: a creative agency at the intersection of marketing, events, community building and creative direction.</p>
+              <p>From ideas to experiences, from vision to execution. Creating, capturing and promoting moments of happiness.</p>
+              <p>The journey starts here.</p>
+              <p class="film-direction">Creative direction<br><a href="https://www.instagram.com/ines.schockaert/" target="_blank" rel="noopener noreferrer">Ines Schockaert</a> 🤝 Jonas Hollevoet</p>
+              <details>
+                <summary>Audio and visual description</summary>
+                <p><strong>Audio:</strong> Music plays throughout. There is no clear spoken dialogue.</p>
+                <p><strong>Visual description:</strong> A woman carries a mirrored disco ball through a dreamy sequence of night-time streets and bright indoor spaces, including a laundromat. The ball catches shifting light as the scenes move from dusk to an open, sunlit field.</p>
+              </details>
             </div>
           </details>
         </div>
@@ -81,7 +166,7 @@
             </div>
             <figure class="portrait-frame reveal">
               <img src="assets/images/ines-schockaert-cutout.png" alt="Ines Schockaert, founder of House of Happiness." width="403" height="661" fetchpriority="high">
-              <figcaption>Founder, idea person &amp; connector.</figcaption>
+              <figcaption>Founder &amp; creative strategist</figcaption>
             </figure>
             <div class="about-column about-column-right">
               <article class="bio-card bio-card-blue reveal">
@@ -97,6 +182,19 @@
         </div>
       </section>
 
+      <section class="mission section-space" id="mission" aria-labelledby="mission-title">
+        <svg class="mission-edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M0 0h1440v16C1220 4 1130 70 905 50S548 0 339 29 107 62 0 42Z"/>
+        </svg>
+        <div class="page-wrap mission-layout">
+          <h2 class="display section-title reveal" id="mission-title" tabindex="-1">Our <span>mission.</span></h2>
+          <div class="mission-copy reveal">
+            <p>House of Happiness exists to connect creative ideas and people and turn them into meaningful projects and experiences.</p>
+            <p>House of Happiness stands at the intersection of creatives, entrepreneurs and organisations. We see them as potential partners in a creative process. By connecting our network and different areas of expertise, we aim to create new collaborations and opportunities.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="what-we-do section-space" id="what-we-do" aria-labelledby="what-title">
         <div class="page-wrap">
           <div class="services-intro">
@@ -104,57 +202,100 @@
               <span class="logo-badge services-logo">
                 <img src="assets/images/house-of-happiness-logo.jpg" alt="" width="1250" height="1090">
               </span>
-              <svg class="house-roof" viewBox="245 330 760 200" focusable="false">
+              <svg class="house-roof" viewBox="245 330 760 200" preserveAspectRatio="none" focusable="false">
                 <path d="M266 456c30-5 60-25 107-38 46-12 75-23 110-37 34-13 57-18 83-29 28-11 45-18 56-15 12 2 51 20 64 24 8 3 11-2 14-13 2-8 9-9 24-5 23 6 48 10 66 12 9 1 13 5 15 16l6 30c2 11 8 15 18 21 28 16 53 34 85 48 29 13 46 24 71 33 8 3 11 8 8 15-2 6-7 6-15 3-24-9-48-25-75-37-30-13-57-32-86-47-39-21-66-34-98-44-31-10-63-25-89-36-9-4-15-3-25 0-22 8-47 19-75 29-34 11-58 20-91 32-32 11-56 17-78 24-29 9-61 26-86 31-12 3-21 1-19-7 1-5 4-8 10-10Z" fill="currentColor"/>
               </svg>
             </div>
             <div class="section-heading">
-              <h2 class="display section-title" id="what-title" tabindex="-1">IDEAS NEED<br>A <span>HAPPY HOME.</span></h2>
+              <h2 class="display section-title" id="what-title" tabindex="-1">Ideas need<br><span>a happy home.</span></h2>
               <p class="section-intro">Have an idea, but could use a bit more time, structure, strategy or the right people? House of Happiness connects the dots and helps you bring it to life.</p>
+              <p class="section-intro">We bring together four different pillars under one roof, operating at the intersection of different creative disciplines.</p>
             </div>
           </div>
 
-          <div class="pillar-house" role="group" aria-label="Four connected areas of work">
-            <div class="pillar-grid">
-              <article class="pillar-card pillar-card-a reveal">
-                <h3>Events</h3>
-                <p>Workshops, launches, festivals and brand experiences, from the first concept to event day.</p>
-                <span class="pillar-detail">Planning · production · promotion</span>
-              </article>
-              <article class="pillar-card pillar-card-b reveal">
-                <h3>Community</h3>
-                <p>Activities and thoughtful collaborations that help people find one another and keep coming back.</p>
-                <span class="pillar-detail">Connection · activities · partnerships</span>
-              </article>
-              <article class="pillar-card pillar-card-c reveal">
-                <h3>Marketing &amp; communication</h3>
-                <p>A strategy and a story to help good projects reach the people who will care about them.</p>
-                <span class="pillar-detail">Campaigns · content · copywriting</span>
-              </article>
-              <article class="pillar-card pillar-card-d reveal">
-                <h3>Creative direction &amp; connection</h3>
-                <p>A clear vision, the right creative team, and a network full of good possibilities.</p>
-                <span class="pillar-detail">Concepts · creative teams · matchmaking</span>
-              </article>
-            </div>
+          <div class="pillar-grid" role="group" aria-label="Four connected areas of work">
+            <article class="pillar-card pillar-card-a reveal">
+              <svg class="pillar-art" viewBox="0 0 72 72" aria-hidden="true">
+                <path d="M37 3v10M38 14a24 24 0 1 1-1 0Z"/>
+                <path d="M34 14C19 30 25 54 38 62M41 14c14 12 12 36-2 48M17 25q20 13 41-2M15 42q22 11 46-2M37 15q5 24 1 46"/>
+                <path d="M62 7q0 8-7 9 7 0 8 7 0-7 7-9-8 1-8-7ZM8 43q0 6-5 8 6-1 7 5 0-6 5-7-6 0-7-6Z"/>
+              </svg>
+              <h3>Events</h3>
+              <p>Workshops, launches, festivals and brand experiences, from the first concept to event day.</p>
+              <ul class="pillar-detail" role="list">
+                <li>Planning</li><li>production</li><li>promotion</li>
+              </ul>
+            </article>
+            <article class="pillar-card pillar-card-b reveal">
+              <svg class="pillar-art" viewBox="0 0 72 72" aria-hidden="true">
+                <path d="M38 43c-4 2-9 2-14 1l-11 7 2-11C1 30 5 10 25 8s30 10 27 23"/>
+                <path d="M48 27c22-5 28 20 12 27l1 10-10-6c-22 2-24-25-3-31Z"/>
+                <path d="m22 22 .4 2m12-3 .3 2M21 30q6 7 14-1m10 11 .3 1.5m11-3 .3 1.5M45 47q7 6 13-2"/>
+              </svg>
+              <h3>Community</h3>
+              <p>Activities and thoughtful collaborations that help people find one another and keep coming back.</p>
+              <ul class="pillar-detail" role="list">
+                <li>Connection</li><li>activities</li><li>partnerships</li>
+              </ul>
+            </article>
+            <article class="pillar-card pillar-card-c reveal">
+              <svg class="pillar-art" viewBox="0 0 72 72" aria-hidden="true">
+                <path d="M17 29c13-2 22-10 30-18-1 16 2 28 7 40-12-5-23-8-34-6ZM17 29l-9 3q-5 9 3 15l9-2m0 1 7 16 9-4-7-14"/>
+                <path d="M48 23q13-2 5 14M57 15l5-8m-1 19 8-2m-7 14 7 4M26 32l10-6"/>
+              </svg>
+              <h3>Marketing &amp; communication</h3>
+              <p>A strategy and a story to help good projects reach the people who will care about them.</p>
+              <ul class="pillar-detail" role="list">
+                <li>Campaigns</li><li>content</li><li>copywriting</li>
+              </ul>
+            </article>
+            <article class="pillar-card pillar-card-d reveal">
+              <svg class="pillar-art" viewBox="0 0 72 72" aria-hidden="true">
+                <path d="m7 25 1-16 16-1m22-1 18 2v15M7 46l1 17 17-1m22 1 16-1 1-16"/>
+                <path d="M33 16c2 11 8 17 20 18-11 3-16 7-17 20-3-12-7-16-20-18 12-3 16-7 17-20Zm16 26q1 7 8 7-6 1-7 8-1-6-7-7 6-2 6-8Z"/>
+              </svg>
+              <h3>Creative direction &amp; connection</h3>
+              <p>A clear vision, the right creative team, and a network full of good possibilities.</p>
+              <ul class="pillar-detail" role="list">
+                <li>Concepts</li><li>creative teams</li><li>matchmaking</li>
+              </ul>
+            </article>
           </div>
 
-          <div class="for-everyone">
-            <h3 class="display audience-heading reveal">GOOD PEOPLE<br><span>WELCOME.</span></h3>
-            <div class="audience-grid">
-              <article class="audience-card reveal">
-                <h4>Creatives</h4>
-                <p>Artists and makers who want to grow their visibility, shape a release or campaign, or meet their next collaborator.</p>
-              </article>
-              <article class="audience-card reveal">
-                <h4>Creative small businesses</h4>
-                <p>Independent businesses looking for better storytelling, a closer community or a creative campaign.</p>
-              </article>
-              <article class="audience-card reveal">
-                <h4>Hair, beauty &amp; lifestyle</h4>
-                <p>Brands keen to bring people together through events, content and community-led collaborations.</p>
-              </article>
-            </div>
+          <div class="perspective reveal">
+            <h3 class="display">A fresh Gen&nbsp;Z <span>perspective.</span></h3>
+            <p>We bring a fresh, creative perspective and an authentic connection to Gen Z culture. We understand the trends, conversations and experiences shaping a generation that brands, organisations and partners increasingly want to reach, engage and connect with.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="for-everyone section-space" id="who-we-work-with" aria-labelledby="audience-title">
+        <svg class="welcome-edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M0 0h1440v39C1171 90 1040 0 791 23S430 84 207 36Q82 9 0 23Z"/>
+        </svg>
+        <div class="page-wrap welcome-layout">
+          <div class="welcome-sign reveal">
+            <svg class="open-door" viewBox="0 0 150 120" aria-hidden="true">
+              <path fill="currentColor" d="M36 95 33 49C30 4 99-2 102 44l3 48 34 17-70-3Z"/>
+              <path class="door-panel" d="M36 95 33 49C32 29 44 14 65 13l9 15 3 57Z"/>
+              <path d="m33 95 73-3M20 29l-9-6M17 46 3 45m16 15-10 4m103-40 9-9m-4 24 16-5m-15 20 10 2"/>
+              <circle cx="65" cy="61" r="3" fill="currentColor"/>
+            </svg>
+            <h2 class="display section-title" id="audience-title" tabindex="-1">Good people <span>welcome.</span></h2>
+          </div>
+          <div class="audience-list">
+            <article class="audience-item reveal">
+              <h3>Creatives</h3>
+              <p>Artists and makers who want to grow their visibility, shape a release or campaign, or meet their next collaborator.</p>
+            </article>
+            <article class="audience-item reveal">
+              <h3>Creative small businesses</h3>
+              <p>Independent businesses looking for better storytelling, a closer community or a creative campaign.</p>
+            </article>
+            <article class="audience-item reveal">
+              <h3>Hair, beauty &amp; lifestyle</h3>
+              <p>Brands keen to bring people together through events, content and community-led collaborations.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -163,39 +304,76 @@
         <div class="page-wrap">
           <h2 class="display section-title work-title reveal" id="work-title" tabindex="-1">THE GOOD<br><span>STUFF.</span></h2>
 
+          <article class="project-feature project-feature-ndaki project-reversed">
+            <div class="project-story reveal">
+              <span class="project-label">First partnership · Community</span>
+              <h3 class="display">NDAKI</h3>
+              <p>HOH is partnering with <strong>NDAKI</strong> to build a community around its new platform dedicated to curly and coily hair, connecting it with the people who matter.</p>
+              <p>Through street interviews, engaging content formats and community-driven events, HOH helps bring the platform to life both online and offline, creating meaningful connections and fostering a space where the community can come together.</p>
+              <p class="project-credits"><strong>Founded by <a href="https://www.linkedin.com/in/pascaline-marie-maholo-she-her-a551aa9a/" target="_blank" rel="noopener noreferrer">Pascaline Marie Maholo</a>.</strong></p>
+              <a class="project-link" href="https://www.instagram.com/p/DezYhADIfN7/" target="_blank" rel="noopener noreferrer">Watch NDAKI Voices on Instagram</a>
+            </div>
+            <div class="ndaki-still reveal">
+              <figure class="photo">
+                <a href="https://www.instagram.com/p/DdUXFPHiOG2/?img_index=1" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/images/ndaki-world-afro-day.webp" alt="NDAKI’s World Afro Day group portrait. View the original post on Instagram." width="1080" height="1350" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+          </article>
+
           <article class="project-feature project-feature-curlture">
             <div class="project-story reveal">
               <span class="project-label">EVENTS · COMMUNITY · 2025</span>
               <h3 class="display">CURLTURE</h3>
               <p>A celebration of natural hair, self-expression and community. In September 2025, Ines brought artists, entrepreneurs and creatives together for a festival featuring a panel, workshops, short films, performances and pop-up stands.</p>
+              <p>This was a collaboration with director Lize Cuveele for her short film “de zomer van Eloise”.</p>
               <p class="project-credits">Photography by Ocira J.</p>
               <a class="project-link" href="https://www.instagram.com/curlture_leuven/" target="_blank" rel="noopener noreferrer">Find CURLTURE on Instagram</a>
             </div>
             <div class="project-collage project-collage-curlture">
-              <figure class="photo photo-one reveal"><img src="assets/images/curlture-community.webp" alt="Visitors sharing a conversation around a community table at CURLTURE." width="1662" height="1108" loading="lazy" decoding="async"></figure>
-              <figure class="photo photo-two reveal"><img src="assets/images/curlture-makers.webp" alt="Creative market stalls and visitors at CURLTURE." width="1021" height="1276" loading="lazy" decoding="async"></figure>
-              <figure class="photo photo-three reveal"><img src="assets/images/curlture-workshop.webp" alt="Festival participants taking part in a hands-on workshop." width="1227" height="818" loading="lazy" decoding="async"></figure>
+              <figure class="photo photo-one reveal"><img src="assets/images/curlture-community.webp" alt="Visitors gathering around the NDAKI stand at CURLTURE." width="1227" height="818" loading="lazy" decoding="async"></figure>
+              <figure class="photo photo-two reveal"><img src="assets/images/curlture-makers.webp" alt="Festival participants working together at a screen printing table." width="1021" height="1276" loading="lazy" decoding="async"></figure>
+              <figure class="photo photo-three reveal"><img src="assets/images/curlture-workshop.webp" alt="A group seated around a table for a CURLTURE workshop." width="1360" height="907" loading="lazy" decoding="async"></figure>
             </div>
           </article>
 
-          <article class="project-feature project-feature-dreamnb">
+          <article class="project-feature project-feature-dreamnb project-reversed">
             <div class="project-story reveal">
-              <span class="project-label">EVENTS · CREATIVE DIRECTION · 2025</span>
+              <span class="project-label">Events · Creative direction</span>
               <h3 class="display">DREAMNB</h3>
-              <p>Dreamnb set out to give R&amp;B the spotlight. Ines curated and organised the first edition, bringing its sound, style and soul food together in an evening built around music and genuine connection.</p>
+              <p>DREAMNB set out to give R&amp;B the spotlight. Ines curated and organised the first edition at Olevodroom in 2025, bringing its sound, style and soul food together. The second edition took the party to STUKcafé in Leuven.</p>
               <p class="project-credits">Photography by Charis Way-Way<br>Branding by Sarah Dejonghe</p>
               <a class="project-link" href="https://www.instagram.com/dreamnb_leuven/" target="_blank" rel="noopener noreferrer">Find DREAMNB on Instagram</a>
             </div>
             <div class="project-collage project-collage-dreamnb">
               <figure class="photo photo-one reveal"><img src="assets/images/dreamnb-live-music.webp" alt="A live musician performing for the DREAMNB audience." width="1469" height="975" loading="lazy" decoding="async"></figure>
-              <figure class="photo photo-two reveal"><img src="assets/images/dreamnb-dj-set.webp" alt="A DJ performing at the DREAMNB first edition." width="1390" height="957" loading="lazy" decoding="async"></figure>
-              <figure class="photo photo-three reveal"><img src="assets/images/dreamnb-event.webp" alt="Guests sharing a moment together beneath DREAMNB’s event lights." width="1496" height="1106" loading="lazy" decoding="async"></figure>
+              <figure class="photo photo-two reveal"><img src="assets/images/dreamnb-dancefloor.webp" alt="Friends dancing together at DREAMNB’s second edition at STUKcafé." width="1044" height="693" loading="lazy" decoding="async"></figure>
+              <figure class="photo photo-three reveal"><img src="assets/images/dreamnb-second-edition.webp" alt="A guest lifts a bright pink DREAMNB sign above the crowd." width="1044" height="693" loading="lazy" decoding="async"></figure>
+            </div>
+          </article>
+
+          <article class="project-feature project-feature-bex">
+            <div class="project-story reveal">
+              <span class="project-label">Creative direction · Choreography</span>
+              <h3 class="display">Bex <span>· High Life</span></h3>
+              <p>Ines was responsible for the creative direction and choreography for <strong>“High Life”</strong>, featured on G-Rain’s latest EP release. She also connected the creative team and brought dancers <strong>Adanna Onyema and Djelima Keita</strong> on board to bring the vision to life.</p>
+              <p>Have a song, project or creative idea in mind? HOH transforms your vision into a tangible creative concept and brings it to life from A to Z. Bringing together the right talent to make your vision a reality.</p>
+            </div>
+            <div class="project-collage project-collage-bex">
+              <figure class="photo photo-one reveal"><img src="assets/images/bex-dancers.webp" alt="The two dancers trying on caps between takes under the bridge." width="1044" height="1392" loading="lazy" decoding="async"></figure>
+              <figure class="photo bex-frame reveal">
+                <video controls playsinline preload="none" poster="assets/images/bex-high-life.webp" src="assets/video/bex-high-life.mp4" aria-label="Bex performing High Life with Adanna Onyema and Djelima Keita">
+                  <track kind="captions" src="assets/captions/bex-en.vtt" srclang="en" label="English">
+                </video>
+              </figure>
+              <figure class="photo photo-three reveal"><img src="assets/images/bex-behind-the-scenes.webp" alt="Filming the High Life choreography in front of a shipping container." width="1044" height="1392" loading="lazy" decoding="async"></figure>
             </div>
           </article>
 
           <div class="project-small-grid">
             <article class="project-small project-small-uncut reveal">
-              <figure><img src="assets/images/uncut-performance.webp" alt="An artist sharing an intimate performance at UNCUT." width="992" height="661" loading="lazy" decoding="async"></figure>
+              <figure><img src="assets/images/uncut-audience.webp" alt="An artist performing for a small audience under blue lights at UNCUT." width="992" height="661" loading="lazy" decoding="async"></figure>
               <div class="project-small-copy">
                 <span class="project-label">ART · EVENTS · 2023—24</span>
                 <h3 class="display">UNCUT</h3>
@@ -203,17 +381,8 @@
                 <a class="text-link" href="https://www.instagram.com/uncutleuven/" target="_blank" rel="noopener noreferrer">See UNCUT on Instagram</a>
               </div>
             </article>
-            <article class="project-small project-small-burn reveal">
-              <figure><img src="assets/images/burn-event.webp" alt="A crowd enjoying the creative BURN Festival in Leuven." width="615" height="820" loading="lazy" decoding="async"></figure>
-              <div class="project-small-copy">
-                <span class="project-label">EVENTS · COMMUNICATION · 2023</span>
-                <h3 class="display">BURN FESTIVAL</h3>
-                <p>For BURN vzw, Ines worked on online and offline festival communications and designed an interactive painting space where visitors and local artists made something together.</p>
-                <a class="text-link" href="https://burnleuven.be/" target="_blank" rel="noopener noreferrer">Discover BURN Leuven</a>
-              </div>
-            </article>
             <article class="project-small project-small-flinta reveal">
-              <figure><img src="assets/images/flinta-writers.webp" alt="Writers and emerging musicians sharing ideas at the FLINTA* retreat." width="1210" height="908" loading="lazy" decoding="async"></figure>
+              <figure><img src="assets/images/flinta-writers.webp" alt="Group portrait of the writers and musicians at the FLINTA* retreat." width="1210" height="908" loading="lazy" decoding="async"></figure>
               <div class="project-small-copy">
                 <span class="project-label">MUSIC · COMMUNITY · 2024</span>
                 <h3 class="display">FLINTA* WRITERS RETREAT</h3>
@@ -225,11 +394,17 @@
       </section>
 
       <section class="contact section-space" id="contact" aria-labelledby="contact-title">
+        <svg class="contact-edge" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M0 0h1440v23C1285 7 1180 67 1015 50S810 1 660 14 436 67 258 48 109 10 0 22Z"/>
+        </svg>
         <div class="page-wrap contact-inner">
           <span class="contact-flower" aria-hidden="true">✿</span>
           <h2 class="display contact-title reveal" id="contact-title" tabindex="-1">LET’S CREATE<br><span>SOMETHING</span><br>MEANINGFUL.</h2>
           <p class="contact-intro reveal">Tell me what you’re dreaming up. We’ll find the right people, a good plan and the little details that bring it all together.</p>
-          <a class="button button-contact reveal" href="https://calendar.app.google/X2fuXWGgLpQm3r7K9" target="_blank" rel="noopener noreferrer">Book a first call</a>
+          <a class="button booking-button button-contact reveal" href="https://calendar.app.google/X2fuXWGgLpQm3r7K9" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#booking-calendar"/></svg>
+            Book a first call
+          </a>
           <div class="contact-links">
             <a class="contact-pill reveal" href="mailto:ines@houseofhappiness.info">
               <span class="contact-badge" aria-hidden="true">
@@ -259,7 +434,11 @@
               <span class="contact-copy"><span class="contact-label">Ines on Instagram</span>@ines.schockaert</span>
             </a>
           </div>
-          <div class="footer-credit"><span>HOH · HOUSE OF HAPPINESS</span><a href="https://houseofhappiness.info">houseofhappiness.info</a></div>
+          <footer class="footer-credit">
+            <span>HOH · HOUSE OF HAPPINESS</span>
+            <span>Branding &amp; graphic design by Sarah Dejonghe</span>
+            <span class="website-credit">Website made by <a href="https://kevinsam.netlify.app/" target="_blank" rel="noopener noreferrer">Kevin Sam</a></span>
+          </footer>
         </div>
       </section>
     </main>
